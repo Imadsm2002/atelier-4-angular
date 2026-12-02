@@ -1,0 +1,9 @@
+.badge-toggle {
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: filter 0.15s ease-in-out;
+}
+
+.badge-toggle:hover {
+  filter: brightness(0.92);
+}

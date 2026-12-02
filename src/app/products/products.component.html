@@ -1,0 +1,86 @@
+<div class="container mt-3">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h3 class="mb-0">Liste des Produits</h3>
+      <button class="btn btn-light btn-sm" routerLink="/new-product">
+        <i class="bi bi-plus-circle"></i> Nouveau produit
+      </button>
+    </div>
+    <div class="card-body">
+      @if (errorMessage) {
+        <div class="alert alert-danger d-flex justify-content-between align-items-center">
+          <span><i class="bi bi-exclamation-triangle-fill"></i> {{ errorMessage }}</span>
+          <button class="btn btn-sm btn-outline-danger" (click)="getProducts()">
+            <i class="bi bi-arrow-clockwise"></i> Réessayer
+          </button>
+        </div>
+      }
+
+      @if (products) {
+        <div class="row g-2 align-items-center mb-3">
+          <div class="col-md-6">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input type="search" class="form-control" placeholder="Rechercher un produit..."
+                     name="keyword" [(ngModel)]="keyword" aria-label="Rechercher un produit">
+            </div>
+          </div>
+          <div class="col-md-6 text-md-end text-muted small">
+            {{ filteredProducts.length }} / {{ products.length }} produit(s)
+          </div>
+        </div>
+
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Prix</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of filteredProducts; track p.id) {
+              <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ p.price | currency:'EUR' }}</td>
+                <td>
+                  @if (p.selected) {
+                    <button type="button" (click)="handleToggleSelected(p)" title="Cliquer pour désélectionner"
+                            class="badge badge-toggle bg-success-subtle text-success border border-success">
+                      <i class="bi bi-check-circle-fill"></i> Sélectionné
+                    </button>
+                  } @else {
+                    <button type="button" (click)="handleToggleSelected(p)" title="Cliquer pour sélectionner"
+                            class="badge badge-toggle bg-secondary-subtle text-secondary border">
+                      <i class="bi bi-circle"></i> Non sélectionné
+                    </button>
+                  }
+                </td>
+                <td>
+                  <button (click)="handleDelete(p)" class="btn btn-outline-danger btn-sm">
+                    <i class="bi bi-trash"></i> Supprimer
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="text-center text-muted py-4">
+                  @if (keyword.trim()) {
+                    Aucun produit ne correspond à « {{ keyword }} ».
+                  } @else {
+                    Le catalogue est vide.
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else if (!errorMessage) {
+        <div class="alert alert-info">Chargement du catalogue en cours...</div>
+      }
+    </div>
+  </div>
+</div>
